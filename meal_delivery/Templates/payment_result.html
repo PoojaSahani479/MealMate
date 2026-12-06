@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Payment status | MealMate{% endblock %}
+{% block content %}
+<section class="form-card result-card">
+    {% if error %}
+        <p class="eyebrow">Payment status</p>
+        <h1>We could not verify your payment</h1>
+        <p class="message error">{{ error }}</p>
+    {% else %}
+        <p class="eyebrow">Payment complete</p>
+        <h1>Thanks for your order!</h1>
+        <p>Order #{{ order.pk }} · ₹{{ order.amount|floatformat:2 }} · {{ order.get_status_display }}</p>
+    {% endif %}
+    <a class="button" href="{% url 'customer_home' %}">Back to restaurants</a>
+</section>
+{% endblock %}

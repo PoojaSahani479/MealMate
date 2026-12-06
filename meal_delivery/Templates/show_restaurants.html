@@ -1,37 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <table border="1">
-        <h1>Restaurants</h1>
+{% extends 'base.html' %}
+{% block title %}Restaurants | MealMate{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Restaurant management</p>
+    <h1>Restaurants</h1>
+    <a class="button" href="{% url 'open_add_new_restaurant' %}">Add restaurant</a>
+</section>
+<div class="table-wrap">
+    <table>
         <thead>
             <tr>
-                <th>Restaurant Name</th>
-                <th>Address</th>
-                <th>Restaurant Picture</th>
-                <th>Cuisine Type</th>
-                <th>Rating </th>
-                <th>Actions</th>
+                <th>Name</th>
+                <th>Picture</th>
+                <th>Cuisines</th>
+                <th>Rating</th>
+                <th>Operations</th>
             </tr>
-        </thread>
+        </thead>
         <tbody>
-            {% for restaurant in restaurants %}     
+            {% for restaurant in restaurants %}
             <tr>
-                <td>{{ restaurant.restaurent_name }}</td>
-                <td>{{ restaurant.address }}</td>
-                <td><img src="{{ restaurant.restaurant_picture }}" alt="Restaurant Picture"></td>
+                <td>
+                    <strong>{{ restaurant.restaurent_name }}</strong>
+                    <small>{{ restaurant.address }}</small>
+                </td>
+                <td>
+                    {% if restaurant.restaurant_picture %}
+                        <img class="restaurant-thumb" src="{{ restaurant.restaurant_picture }}" alt="{{ restaurant.restaurent_name }}">
+                    {% else %}<span class="muted">No picture</span>{% endif %}
+                </td>
                 <td>{{ restaurant.cuisine_type }}</td>
-                <td>{{ restaurant.rating }}</td>
-                <td> 
-                    <a href="#">Edit</a>
-                    <a href="#">Delete</a>
+                <td>★ {{ restaurant.rating }}</td>
+                <td class="table-actions">
+                    <a href="{% url 'open_update_restaurant' restaurant.pk %}">Update</a>
+                    <a href="{% url 'open_update_menu' restaurant.pk %}">Update menu</a>
+                    <form method="post" action="{% url 'delete_restaurant' restaurant.pk %}">
+                        {% csrf_token %}
+                        <button class="link-button danger-text" type="submit">Delete</button>
+                    </form>
                 </td>
             </tr>
-            </tbody>
+            {% empty %}
+            <tr><td colspan="5" class="empty-state">No restaurants have been added yet.</td></tr>
             {% endfor %}
-</body>
-</html>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,25 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Update Restaurent</title>
-</head>
-<body>
-    <h1> Update Restaunrent</h1>
-    <form method="POST">
-    {% csrf_token %}
-    <label>Restaurent Name</label>
-    <input type="text" name="restaurent_name" value="{{ restaurant.restaurent_name }}"><br><br>
-    <label>Address</label>
-    <input type="text" name="address" value="{{ restaurant.address }}"><br><br>
-    <label>Restaurant Picture</label>
-    <input type="text" name="restaurant_picture" value="{{ restaurant.restaurant_picture }}"><br><br>
-    <label>Cuisine Type</label>
-    <input type="text" name="cuisine_type" value="{{ restaurant.cuisine_type }}"><br><br>
-    <label>Rating</label>
-    <input type="text" name="rating" value="{{ restaurant.rating }}"><br><br>
-    <input type="submit" value="Update">    
+{% extends 'base.html' %}
+{% block title %}Update {{ restaurant.restaurent_name }} | MealMate{% endblock %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">Restaurant management</p>
+    <h1>Update restaurant</h1>
+    {% if error %}<p class="message error">{{ error }}</p>{% endif %}
+    <form method="post" action="{% url 'update_restaurant' restaurant.pk %}">
+        {% csrf_token %}
+        <label for="restaurent_name">Restaurant name</label>
+        <input type="text" id="restaurent_name" name="restaurent_name" value="{{ restaurant.restaurent_name }}" required>
+        <label for="address">Address</label>
+        <input type="text" id="address" name="address" value="{{ restaurant.address }}" required>
+        <label for="contact_number">Contact number</label>
+        <input type="text" id="contact_number" name="contact_number" value="{{ restaurant.contact_number }}">
+        <label for="restaurant_picture">Restaurant picture URL</label>
+        <input type="url" id="restaurant_picture" name="restaurant_picture" value="{{ restaurant.restaurant_picture }}">
+        <label for="cuisine_type">Cuisines</label>
+        <input type="text" id="cuisine_type" name="cuisine_type" value="{{ restaurant.cuisine_type }}" required>
+        <label for="rating">Rating (0–5)</label>
+        <input type="number" id="rating" name="rating" min="0" max="5" step="0.1" value="{{ restaurant.rating }}">
+        <button type="submit">Save changes</button>
     </form>
-</body>
-</html>
+</section>
+{% endblock %}

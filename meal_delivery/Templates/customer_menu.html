@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ restaurant.restaurent_name }} menu | MealMate{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">{{ restaurant.cuisine_type }}</p>
+    <h1>{{ restaurant.restaurent_name }}</h1>
+    <p>{{ restaurant.address }} · ★ {{ restaurant.rating }}</p>
+</section>
+<section class="menu-list">
+    {% for item in menu_items %}
+    <article class="menu-item">
+        <div>
+            <h2>{{ item.name }} <span class="food-mark {% if item.is_vegetarian %}veg{% else %}nonveg{% endif %}"></span></h2>
+            <p>{{ item.description }}</p>
+            <strong>₹{{ item.price }}</strong>
+        </div>
+        {% if item.image_url %}<img class="menu-thumb" src="{{ item.image_url }}" alt="{{ item.name }}">{% endif %}
+        <form method="post" action="{% url 'add_to_cart' item.pk %}">
+            {% csrf_token %}
+            <button type="submit">Add to cart</button>
+        </form>
+    </article>
+    {% empty %}
+    <p class="empty-state">This restaurant has not added menu items yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

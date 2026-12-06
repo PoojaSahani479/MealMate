@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | MealMate{% endblock %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">Secure checkout</p>
+    <h1>Review your order</h1>
+    {% if error %}<p class="message error">{{ error }}</p>{% endif %}
+    <ul class="checkout-items">
+        {% for entry in cart_entries %}
+        <li><span>{{ entry.item.name }} × {{ entry.quantity }}</span><strong>₹{{ entry.item.price|floatformat:2 }}</strong></li>
+        {% endfor %}
+    </ul>
+    <div class="cart-total"><span>Total</span><strong>₹{{ total|floatformat:2 }}</strong></div>
+    {% if payment_started %}
+        <button id="rzp-button" type="button">Pay with Razorpay</button>
+        <form id="payment-confirmation" method="post" action="{% url 'payment_success' %}" hidden>
+            {% csrf_token %}
+            <input name="razorpay_order_id">
+            <input name="razorpay_payment_id">
+            <input name="razorpay_signature">
+        </form>
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+        <script>
+            const options = {
+                key: "{{ razorpay_key_id|escapejs }}",
+                amount: "{{ amount_paise }}",
+                currency: "INR",
+                name: "MealMate",
+                description: "Food order",
+                order_id: "{{ order.razorpay_order_id|escapejs }}",
+                handler: function (response) {
+                    const form = document.getElementById("payment-confirmation");
+                    form.elements.razorpay_order_id.value = response.razorpay_order_id;
+                    form.elements.razorpay_payment_id.value = response.razorpay_payment_id;
+                    form.elements.razorpay_signature.value = response.razorpay_signature;
+                    form.submit();
+                },
+                theme: { color: "#f15a24" }
+            };
+            const checkout = new Razorpay(options);
+            document.getElementById("rzp-button").addEventListener("click", function () {
+                checkout.open();
+            });
+        </script>
+    {% else %}
+        <form method="post" action="{% url 'checkout' %}">
+            {% csrf_token %}
+            <button type="submit">Pay with Razorpay</button>
+        </form>
+    {% endif %}
+</section>
+{% endblock %}

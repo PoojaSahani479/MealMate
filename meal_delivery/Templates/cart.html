@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Your cart | MealMate{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Almost there</p>
+    <h1>Your cart</h1>
+</section>
+<section class="cart-list">
+    {% for entry in cart_entries %}
+    <article class="cart-row">
+        <div>
+            <h2>{{ entry.item.name }}</h2>
+            <p>{{ entry.item.restaurant.restaurent_name }} · Quantity {{ entry.quantity }}</p>
+        </div>
+        <strong>₹{{ entry.item.price }} × {{ entry.quantity }}</strong>
+        <form method="post" action="{% url 'remove_from_cart' entry.item.pk %}">
+            {% csrf_token %}
+            <button class="link-button danger-text" type="submit">Remove</button>
+        </form>
+    </article>
+    {% empty %}
+    <p class="empty-state">Your cart is empty. Add something tasty from a restaurant menu.</p>
+    {% endfor %}
+</section>
+{% if cart_entries %}
+<div class="cart-total"><span>Total</span><strong>₹{{ total }}</strong></div>
+<a class="button" href="{% url 'checkout' %}">Continue to checkout</a>
+{% endif %}
+{% endblock %}

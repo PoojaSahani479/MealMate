@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Restaurants | MealMate{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Made for you</p>
+    <h1>Welcome, {{ customer.username }}</h1>
+    <p>Find something delicious from a restaurant near you.</p>
+</section>
+<section class="restaurant-grid">
+    {% for restaurant in restaurants %}
+    <article class="restaurant-card">
+        {% if restaurant.restaurant_picture %}
+            <img class="card-image" src="{{ restaurant.restaurant_picture }}" alt="{{ restaurant.restaurent_name }}">
+        {% else %}
+            <div class="card-image image-placeholder">MealMate</div>
+        {% endif %}
+        <div class="card-body">
+            <div class="card-title-row">
+                <h2>{{ restaurant.restaurent_name }}</h2>
+                <span class="rating">★ {{ restaurant.rating }}</span>
+            </div>
+            <p>{{ restaurant.cuisine_type }}</p>
+            <p class="muted">{{ restaurant.address }}</p>
+            <a class="button" href="{% url 'customer_menu' restaurant.pk %}">View menu</a>
+        </div>
+    </article>
+    {% empty %}
+    <p class="empty-state">There are no restaurants available just yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

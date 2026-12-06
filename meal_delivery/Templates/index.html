@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MealMate</title>
-    {% load static %}
-    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
-</head>
-<body>
-    <h1>Welcome to MealMate!</h1><br>
-    <p>Discover delicious meals delivered to your doorstep.</p><br>
-    <a href="{% url 'open_signup' %}">Sign Up</a><br><br>
-    <a href="{% url 'open_signin' %}">Sign In</a>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}MealMate | Good food, good mood{% endblock %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Good food, right on time</p>
+    <h1>Your next favorite meal is just a few clicks away.</h1>
+    <p>Discover local restaurants and enjoy a little something delicious.</p>
+    <div class="actions">
+        <a class="button" href="{% url 'open_signup' %}">Create an account</a>
+        <a class="button button-outline" href="{% url 'open_signin' %}">Sign in</a>
+    </div>
+</section>
+{% endblock %}
