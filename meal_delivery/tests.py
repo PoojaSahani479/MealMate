@@ -3,6 +3,7 @@ import hmac
 
 from django.contrib.auth.hashers import check_password
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
@@ -242,3 +243,12 @@ class CustomerOrderingTests(TestCase):
         order.refresh_from_db()
         self.assertEqual(order.status, Order.STATUS_PAID)
         self.assertFalse(CartEntry.objects.filter(customer=self.customer).exists())
+
+
+class SampleRestaurantCommandTests(TestCase):
+    def test_seed_command_is_repeatable(self):
+        call_command('seed_sample_restaurants', verbosity=0)
+        call_command('seed_sample_restaurants', verbosity=0)
+
+        self.assertEqual(Restaurants.objects.count(), 5)
+        self.assertEqual(Item.objects.count(), 10)
