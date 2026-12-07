@@ -63,17 +63,29 @@ def signup(request):
     password = request.POST.get('password', '')
     mobile = request.POST.get('mobile', '').strip()
     address = request.POST.get('address', '').strip()
+    form_data = {
+        'username': username,
+        'email': email,
+        'mobile': mobile,
+        'address': address,
+    }
+
+    def render_signup_error(error):
+        return render(request, 'signup.html', {
+            **form_data,
+            'error': error,
+        })
 
     if not all((username, email, password, mobile, address)):
-        return render(request, 'signup.html', {'error': 'Please complete every field.'})
+        return render_signup_error('Please complete every field.')
     if username.lower() == 'admin':
-        return render(request, 'signup.html', {
-            'error': 'That username is reserved. Please choose another username.'
-        })
+        return render_signup_error(
+            'That username is reserved. Please choose another username.'
+        )
     if Customers.objects.filter(username__iexact=username).exists():
-        return render(request, 'signup.html', {
-            'error': 'Username already exists. Please choose a different username.'
-        })
+        return render_signup_error(
+            'Username already exists. Please choose a different username.'
+        )
 
     try:
         Customers.objects.create(
@@ -84,9 +96,9 @@ def signup(request):
             address=address,
         )
     except IntegrityError:
-        return render(request, 'signup.html', {
-            'error': 'An account with this email or username already exists.'
-        })
+        return render_signup_error(
+            'An account with this email or username already exists.'
+        )
 
     messages.success(request, 'Your account is ready. Please sign in.')
     return redirect('open_signin')
@@ -109,7 +121,8 @@ def signin(request):
         check_password(password, customer.password) or customer.password == password
     ):
         return render(request, 'signin.html', {
-            'error': 'Invalid username or password.'
+            'error': 'Invalid username or password.',
+            'username': username,
         })
 
     if customer.password == password:

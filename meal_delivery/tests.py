@@ -24,6 +24,30 @@ class CustomerSignupSigninTests(TestCase):
         customer = Customers.objects.get(username='sam')
         self.assertTrue(check_password('safe-password', customer.password))
 
+    def test_duplicate_signup_username_keeps_non_sensitive_fields(self):
+        Customers.objects.create(
+            username='sam',
+            email='sam@example.com',
+            password='unused-password',
+            mobile='1234567890',
+            address='Existing address',
+        )
+
+        response = self.client.post(reverse('signup'), {
+            'username': 'sam',
+            'email': 'new@example.com',
+            'password': 'new-password',
+            'mobile': '0987654321',
+            'address': 'New address',
+        })
+
+        self.assertContains(response, 'Username already exists.')
+        self.assertContains(response, 'value="sam"')
+        self.assertContains(response, 'value="new@example.com"')
+        self.assertContains(response, 'value="0987654321"')
+        self.assertContains(response, 'New address</textarea>')
+        self.assertNotContains(response, 'new-password')
+
     def test_signin_accepts_registered_credentials(self):
         Customers.objects.create(
             username='sam',
@@ -80,6 +104,8 @@ class CustomerSignupSigninTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Invalid username or password.')
+        self.assertContains(response, 'value="missing"')
+        self.assertNotContains(response, 'wrong-password')
 
 
 class RestaurantManagementTests(TestCase):

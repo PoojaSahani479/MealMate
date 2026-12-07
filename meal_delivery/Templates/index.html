@@ -2,12 +2,35 @@
 {% block title %}MealMate | Good food, good mood{% endblock %}
 {% block content %}
 <section class="hero">
-    <p class="eyebrow">Good food, right on time</p>
-    <h1>Your next favorite meal is just a few clicks away.</h1>
-    <p>Discover local restaurants and enjoy a little something delicious.</p>
-    <div class="actions">
-        <a class="button" href="{% url 'open_signup' %}">Create an account</a>
-        <a class="button button-outline" href="{% url 'open_signin' %}">Sign in</a>
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Good food, right on time</p>
+        <h1>Your next favorite meal is just a few <span>clicks away.</span></h1>
+        <p>Discover local restaurants, find a new favorite, and enjoy something delicious at home.</p>
+        <div class="actions">
+            <a class="button" href="{% url 'open_signup' %}">Explore restaurants <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="{% url 'open_signin' %}">Sign in</a>
+        </div>
+        <div class="hero-trust">
+            <span class="trust-avatars" aria-hidden="true"><i>M</i><i>F</i><i>A</i></span>
+            <span><strong>Good food, good mood.</strong><br>Made for your kind of cravings.</span>
+        </div>
     </div>
+    <div class="hero-visual">
+        <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                 alt="A fresh bowl of colorful food" fetchpriority="high">
+            <div class="photo-caption">
+                <span>FRESH PICKS</span>
+                <strong>A little joy in every bite.</strong>
+            </div>
+        </div>
+        <div class="floating-note rating-note"><span class="note-icon">★</span><span><strong>Local favorites</strong><small>Picked for you</small></span></div>
+        <div class="floating-note delivery-note"><span class="note-icon">✓</span><span><strong>Easy ordering</strong><small>Just a few clicks</small></span></div>
+    </div>
+</section>
+<section class="feature-strip" aria-label="MealMate highlights">
+    <article><span class="feature-icon">01</span><div><strong>Find your favorite</strong><p>Explore local places and cuisines.</p></div></article>
+    <article><span class="feature-icon">02</span><div><strong>Choose what you love</strong><p>Browse menus made for every craving.</p></div></article>
+    <article><span class="feature-icon">03</span><div><strong>Order with ease</strong><p>Your next delicious meal is close.</p></div></article>
 </section>
 {% endblock %}
